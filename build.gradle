@@ -64,7 +64,7 @@ subprojects {
             }
 
             checkstyle 'com.puppycrawl.tools:checkstyle:14.5.0'
-            checkstyle 'com.github.sevntu-checkstyle:sevntu-checks:1.44.1'
+            checkstyle 'com.github.sevntu-checkstyle:sevntu-checks:1.45.0'
         }
 
         test {
