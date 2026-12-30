@@ -23,5 +23,6 @@ public interface EditMessageTextMapper {
     @Mapping(target = "entities", ignore = true)
     @Mapping(target = "linkPreviewOptions", ignore = true)
     @Mapping(target = "businessConnectionId", ignore = true)
+    @Mapping(target = "richMessage.blocks", ignore = true)
     EditMessageText map(Message message, PostControlsEditMessageTextProperties.EditMessageTextProperties emtp);
 }

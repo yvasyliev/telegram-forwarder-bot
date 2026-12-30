@@ -1,6 +1,5 @@
 package io.github.yvasyliev.forwarder.telegram.bot.configuration;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.github.yvasyliev.forwarder.telegram.bot.mapper.BotDTOMapper;
 import io.github.yvasyliev.forwarder.telegram.bot.service.command.MessageCommand;
 import io.github.yvasyliev.forwarder.telegram.thymeleaf.TemplateContextCustomizer;
@@ -14,6 +13,7 @@ import org.telegram.telegrambots.longpolling.util.TelegramOkHttpClientFactory;
 import org.telegram.telegrambots.meta.api.methods.GetMe;
 import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 import org.telegram.telegrambots.meta.generics.TelegramClient;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
@@ -49,7 +49,7 @@ public class TelegramConfiguration {
             @Qualifier("telegramScheduledExecutorService") ScheduledExecutorService scheduledExecutorService
     ) {
         return new TelegramBotsLongPollingApplication(
-                ObjectMapper::new,
+                JsonMapper::new,
                 new TelegramOkHttpClientFactory.DefaultOkHttpClientCreator(),
                 () -> scheduledExecutorService
         );
